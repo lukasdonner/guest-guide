@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Apartment Augustina · Guest Guide</title>
+<meta property="og:title" content="Apartment Augustina · Guest Guide">
+<meta property="og:description" content="Guest guide for Apartment Augustina">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+.g-root{--g-bg:216 20% 97%;--g-surface:0 0% 100%;--g-fg:215 27% 15%;--g-muted:214 12% 42%;--g-line:216 22% 89%;--g-accent:218 67% 37%;--g-accent-soft:216 52% 94%;--g-ochre:39 76% 45%;--g-green:140 49% 36%;--g-on-accent:0 0% 100%;--g-banner:215 27% 15%;--g-on-banner:0 0% 100%;background:hsl(var(--g-bg));color:hsl(var(--g-fg));font-family:'Work Sans',system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
+@media (prefers-color-scheme:dark){.g-root{--g-bg:216 26% 9%;--g-surface:216 26% 13%;--g-fg:216 28% 93%;--g-muted:215 15% 66%;--g-line:216 22% 21%;--g-accent:218 72% 75%;--g-accent-soft:217 32% 18%;--g-ochre:39 72% 58%;--g-green:140 44% 56%;--g-on-accent:216 26% 9%;--g-banner:216 28% 93%;--g-on-banner:216 26% 9%}}
+.g-banner{background:hsl(var(--g-banner));color:hsl(var(--g-on-banner));font-size:13px;padding:9px 16px;text-align:center}
+.g-banner a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.g-wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:22px}
+.g-root h1,.g-root h2{font-family:'Fraunces',Georgia,serif;margin:0;text-wrap:balance}
+.g-root h2{font-weight:500;font-size:20px;margin-bottom:8px}
+.g-hero{position:relative;overflow:hidden;border-radius:14px;background:var(--g-hero,hsl(218 67% 37%));color:#fff;padding:22px 20px 20px}
+.g-hero::after{content:'';position:absolute;right:-30px;top:-30px;width:150px;height:150px;opacity:.18;background:radial-gradient(circle at 50% 50%,transparent 28%,#fff 29% 33%,transparent 34%),conic-gradient(from 45deg,#fff 0 25%,transparent 0 50%,#fff 0 75%,transparent 0);background-size:50px 50px}
+.g-eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.g-hero h1{font-weight:650;font-size:30px;margin:4px 0 6px}
+.g-hero p{margin:0;opacity:.92;max-width:40ch}
+.g-stay{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:13px}
+.g-stay b{font-weight:600}
+.g-info{background:hsl(var(--g-surface));border:1px solid hsl(var(--g-line));border-radius:12px}
+.g-info details{border-top:1px solid hsl(var(--g-line))}
+.g-info details:first-child{border-top:0}
+.g-info summary{cursor:pointer;list-style:none;padding:13px 16px;display:flex;justify-content:space-between;gap:12px;font-weight:500}
+.g-info summary::-webkit-details-marker{display:none}
+.g-info summary span:last-child{color:hsl(var(--g-muted));font-weight:400;font-size:13px;text-align:right}
+.g-info .g-body{padding:0 16px 14px;color:hsl(var(--g-muted))}
+.g-info .g-body p{margin:0 0 6px}
+.g-root code{font-family:ui-monospace,Menlo,monospace;background:hsl(var(--g-accent-soft));color:hsl(var(--g-fg));padding:1px 6px;border-radius:5px}
+.g-sub{margin:-4px 0 10px;color:hsl(var(--g-muted));font-size:13px}
+.g-extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.g-extras button{font:inherit;text-align:left;display:grid;gap:2px;padding:12px 14px;border-radius:12px;border:1px solid hsl(var(--g-line));background:hsl(var(--g-surface));color:hsl(var(--g-fg));cursor:pointer}
+.g-extras button:hover{border-color:hsl(var(--g-green))}
+.g-name{font-weight:600}
+.g-price{color:hsl(var(--g-green));font-weight:600;font-variant-numeric:tabular-nums}
+.g-what{font-size:13px;color:hsl(var(--g-muted))}
+.g-chat{background:hsl(var(--g-surface));border:1px solid hsl(var(--g-line));border-radius:12px;display:grid}
+.g-chat-head{padding:14px 16px 10px;border-bottom:1px solid hsl(var(--g-line))}
+.g-chat-head h2{margin:0}
+.g-chat-head p{margin:2px 0 0;font-size:13px;color:hsl(var(--g-muted))}
+.g-log{padding:14px 16px;display:grid;gap:10px;max-height:420px;overflow-y:auto;min-width:0}
+.g-msg{max-width:85%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.g-msg.bot{background:hsl(var(--g-accent-soft));justify-self:start;border-bottom-left-radius:4px}
+.g-msg.me{background:hsl(var(--g-accent));color:hsl(var(--g-on-accent));justify-self:end;border-bottom-right-radius:4px}
+.g-msg.handoff{border-left:3px solid hsl(var(--g-ochre))}
+.g-msg.extra{border-left:3px solid hsl(var(--g-green))}
+.g-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.g-chips button{font:inherit;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid hsl(var(--g-line));background:hsl(var(--g-bg));color:hsl(var(--g-fg));cursor:pointer}
+.g-chips button:hover{border-color:hsl(var(--g-accent))}
+.g-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid hsl(var(--g-line))}
+.g-form input{flex:1;min-width:0;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid hsl(var(--g-line));background:hsl(var(--g-bg));color:hsl(var(--g-fg))}
+.g-form button{font:inherit;font-weight:600;padding:10px 16px;border-radius:10px;border:0;background:hsl(var(--g-accent));color:hsl(var(--g-on-accent));cursor:pointer}
+.g-note{font-size:12px;color:hsl(var(--g-muted));padding:0 16px 12px}
+.g-legend{display:flex;gap:14px;flex-wrap:wrap}
+.g-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.g-host{background:hsl(var(--g-surface));border:2px solid hsl(var(--g-accent));border-radius:14px;padding:20px;display:grid;gap:10px}
+.g-host p{margin:0}
+.g-host ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+.g-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.g-btn{display:inline-flex;align-items:center;font-weight:600;padding:11px 18px;border-radius:10px;text-decoration:none;border:1px solid hsl(var(--g-line));color:hsl(var(--g-fg));background:hsl(var(--g-bg))}
+.g-btn.primary{background:hsl(var(--g-accent));color:hsl(var(--g-on-accent));border-color:transparent}
+.g-footer{font-size:12px;color:hsl(var(--g-muted));text-align:center}
+.g-root :focus-visible{outline:2px solid hsl(var(--g-accent));outline-offset:2px}
+</style>
+<style>.g-root{  }</style>
+</head>
+<body>
+<div class="g-root" style="--g-hero:linear-gradient(135deg,#0d6b86,#139ba3)">
+  <div class="g-banner">Demo guide prepared for Apartment Augustina. Codes and prices are examples. <a href="#for-hosts">Za domaćina</a></div>
+  <main class="g-wrap">
+    <header class="g-hero">
+      <div class="g-eyebrow">Poreč · Istria</div>
+      <h1>Welcome to Apartment Augustina</h1>
+      <p>Everything for your stay in Poreč, and a concierge that answers in your language, day or night.</p>
+      <div class="g-stay"><span>Check-in <b>from 15:00</b></span><span>Check-out <b>by 10:00</b></span><span>Old town <b>Euphrasian Basilica</b></span></div>
+    </header>
+    <section>
+      <h2>Quick info</h2>
+      <div class="g-info">
+        <details><summary><span>Getting in</span><span>Key handover</span></summary><div class="g-body"><p>Your host meets you at the house or leaves the key in the key box. Code: <code>1234</code> (example).</p></div></details>
+        <details><summary><span>Wi-Fi</span><span>Augustina</span></summary><div class="g-body"><p>Network <code>Augustina</code>, password <code>welcome2026</code> (example).</p></div></details>
+        <details><summary><span>Getting here</span><span>Pula airport ~50 min</span></summary><div class="g-body"><p>Pula airport is about 55 km (50 min by car). Trieste and Rijeka airports are about 1.5 h. Your host can arrange a transfer.</p></div></details>
+        <details><summary><span>House rules</span><span>Quiet after 22:00</span></summary><div class="g-body"><p>No smoking inside, no parties. Quiet hours 22:00–07:00. Please sort rubbish into the bins outside.</p></div></details>
+        <details><summary><span>Around Poreč</span><span>Local tips</span></summary><div class="g-body"><p>Walk the Decumanus in the old town and see the Euphrasian Basilica (UNESCO). Swim at Plava and Zelena Laguna, or watch the sunset from the town promenade.</p></div></details>
+      </div>
+    </section>
+    <section>
+      <h2>Make your stay easier</h2>
+      <p class="g-sub">Tap to request. Your host confirms and sends a payment link.</p>
+      <div class="g-extras" id="extras"></div>
+    </section>
+    <section class="g-chat" aria-label="Concierge chat" id="chat">
+      <div class="g-chat-head"><h2>Ask the concierge</h2><p>Write in any language. Anything it can&#x27;t answer goes straight to your host.</p></div>
+      <div class="g-log" id="log" aria-live="polite"></div>
+      <div class="g-chips" id="chips"></div>
+      <form class="g-form" id="form"><input id="q" autocomplete="off" placeholder="Type your question…" aria-label="Your question"><button type="submit" id="send">Send</button></form>
+      <div class="g-note g-legend"><span><span class="g-dot" style="background:hsl(var(--g-ochre))"></span>Passed to the host</span><span><span class="g-dot" style="background:hsl(var(--g-green))"></span>Paid extra requested</span></div>
+    </section>
+    <section class="g-host" id="for-hosts">
+<h2>Za domaćina: ovo je primjer vodiča za Vaš apartman</h2><p>Ja sam Lukas. Ovu stranicu sam napravio kao primjer za Apartman Augustina. Gosti dobiju jednu poveznicu (ili QR kod u apartmanu) sa svime o boravku, a chat im odgovara na njihovom jeziku i u 2 ujutro.</p><ul><li>Manje ponovljenih pitanja o Wi-Fiju, prijavi, parkingu i plažama</li><li>Odgovara na engleskom, njemačkom, talijanskom, hrvatskom i drugim jezicima</li><li>Što ne zna, proslijedi Vama</li><li>Gosti mogu naručiti kasni odlazak, transfer ili paket dobrodošlice, a Vi zaradite više</li></ul><p><b>Vaš stil.</b> Boje, fotografije, kodove i cijene postavim prema Vama. Plaćate tek kad Vam se svidi i želite ga koristiti.</p>
+      <div class="g-cta">
+        <a class="g-btn primary" id="wa" target="_blank" rel="noreferrer">WhatsApp Lukas</a>
+        <a class="g-btn" id="mail">Email</a>
+      </div>
+    </section>
+    <footer class="g-footer">Apartment Augustina (demo) · Poreč · Emergency 112</footer>
+  </main>
+</div>
+<script>
+const D={"wa": "Hi Lukas, I saw the guest guide for Apartment Augustina.", "mailsub": "Guest guide Apartment Augustina", "langs": ["de", "it", "hr"], "hello": "Hi! I'm the Apartment Augustina concierge. Ask me anything about your stay, in any language.", "chips": ["Can we stay longer on our last day?", "Wo können wir parken?", "Qual è la spiaggia più vicina?", "Gdje je najbliži dućan?"], "extras": [{"name": "Late check-out", "price": "€20", "what": "Stay until 13:00", "ask": "I'd like the late check-out until 13:00, please."}, {"name": "Airport transfer", "price": "€60", "what": "Pula airport, up to 4", "ask": "I'd like to book the airport transfer."}, {"name": "Welcome package", "price": "€25", "what": "Istrian wine, olive oil, cheese", "ask": "I'd like the welcome package, please."}, {"name": "Bike rental", "price": "€12/day", "what": "Parenzana trail", "ask": "I'd like to request bike rental, please."}], "topics": [{"re": "i'd like|request|book|reserv|möchte|buchen|vorrei|prenotare|želim|htio bih|htjela bih|rezerv", "kind": "extra", "a": {"en": "Done! I've sent your request to your host. They'll confirm and send you a payment link shortly.", "de": "Erledigt! Ich habe deine Anfrage an den Gastgeber geschickt. Er bestätigt und schickt dir gleich einen Zahlungslink.", "it": "Fatto! Ho inviato la richiesta al tuo host. Confermerà e ti manderà a breve un link di pagamento.", "hr": "Gotovo! Poslao sam zahtjev domaćinu. Potvrdit će i uskoro Vam poslati poveznicu za plaćanje."}}, {"re": "wi-?fi|internet|password|passwort|lozinka|wlan", "a": {"en": "Wi-Fi: Augustina, password: welcome2026.", "de": "WLAN: Augustina, Passwort: welcome2026.", "it": "Wi-Fi: Augustina, password: welcome2026.", "hr": "Wi-Fi: Augustina, lozinka: welcome2026."}}, {"re": "late|longer|check.?out|leave|last day|flight|abreise|spät|länger|partenza|più tardi|odlazak|odjava|kasni|duže", "a": {"en": "Check-out is at 10:00. If you'd like to stay longer, late check-out until 13:00 is €20. Shall I request it?", "de": "Check-out ist um 10:00. Wenn ihr länger bleiben möchtet: Später Check-out bis 13:00 kostet 20 €. Soll ich ihn anfragen?", "it": "Il check-out è alle 10:00. Se volete restare di più, il late check-out fino alle 13:00 costa 20 €. Lo richiedo?", "hr": "Odjava je u 10:00. Ako želite ostati duže, kasni odlazak do 13:00 je 20 €. Da ga zatražim?"}}, {"re": "early|arrive|check.?in|früh|ankunft|presto|arrivo|dolazak|ranije|prijava", "a": {"en": "Check-in is from 15:00. If you arrive earlier, ask me and I'll check with your host whether the apartment is ready.", "de": "Check-in ab 15:00. Wenn ihr früher ankommt, frag mich und ich kläre mit dem Gastgeber, ob das Apartment schon fertig ist.", "it": "Il check-in è dalle 15:00. Se arrivate prima, chiedimelo e verifico con l'host se l'appartamento è pronto.", "hr": "Prijava je od 15:00. Ako stižete ranije, javite mi i provjerit ću s domaćinom je li apartman spreman."}}, {"re": "park|parken|parcheggi|auto|parking|parkirati", "a": {"en": "You can park for free at the house (one space per apartment). In the old town, parking is paid, so it's easier to walk or cycle.", "de": "Am Haus könnt ihr kostenlos parken (ein Platz pro Apartment). In der Altstadt ist Parken kostenpflichtig, zu Fuß oder mit dem Rad geht's leichter.", "it": "Potete parcheggiare gratis presso la casa (un posto per appartamento). In centro storico il parcheggio è a pagamento, meglio a piedi o in bici.", "hr": "Možete besplatno parkirati kod kuće (jedno mjesto po apartmanu). U starom gradu parking se plaća, pa je lakše pješice ili biciklom."}}, {"re": "beach|strand|spiaggia|plaža|plaza|swim|baden|mare|more|kupanje", "a": {"en": "For swimming, try the town beaches along the promenade, or Plava and Zelena Laguna just south of town with shallow water, good for kids.", "de": "Zum Baden: die Stadtstrände an der Promenade oder Plava und Zelena Laguna südlich der Stadt, mit flachem Wasser, gut für Kinder.", "it": "Per fare il bagno: le spiagge lungo il lungomare, oppure Plava e Zelena Laguna a sud della città, con acqua bassa, ideali per i bambini.", "hr": "Za kupanje: gradske plaže uz šetnicu ili Plava i Zelena laguna južno od grada, s plitkim morem, dobre za djecu."}}, {"re": "supermar|shop|grocer|einkauf|lebensmittel|negozio|spesa|dućan|trgovina|konzum|lidl", "a": {"en": "There are Konzum and Lidl supermarkets in Poreč, a few minutes by car. Your host can mark the nearest one on the map for you.", "de": "In Poreč gibt es Konzum- und Lidl-Supermärkte, wenige Minuten mit dem Auto. Der Gastgeber markiert dir gern den nächsten auf der Karte.", "it": "A Parenzo ci sono supermercati Konzum e Lidl, a pochi minuti in auto. L'host può segnarti il più vicino sulla mappa.", "hr": "U Poreču su Konzum i Lidl, nekoliko minuta autom. Domaćin Vam može označiti najbliži na karti."}}, {"re": "\\beat\\b|restaurant|dinner|food|essen|abendessen|mangiare|cena|ristorante|jesti|večera|restoran|konoba|tip", "a": {"en": "Try a konoba (traditional tavern) for Istrian pasta with truffles or fresh fish. For a walk and a drink, the old town and the seafront promenade are lovely in the evening.", "de": "Probiert eine Konoba (traditionelle Taverne) mit istrischer Pasta mit Trüffeln oder frischem Fisch. Abends sind Altstadt und Uferpromenade ideal für einen Spaziergang.", "it": "Provate una konoba (osteria tipica) con pasta istriana al tartufo o pesce fresco. La sera il centro storico e il lungomare sono perfetti per una passeggiata.", "hr": "Probajte konobu s istarskom tjesteninom s tartufima ili svježom ribom. Navečer su stari grad i šetnica uz more idealni za šetnju."}}, {"re": "airport|flughafen|aeroporto|zračna luka|aerodrom|transfer|taxi", "a": {"en": "Pula airport is about 50 minutes by car. Your host can arrange a private transfer for up to 4 people for €60. Shall I request it?", "de": "Der Flughafen Pula ist ca. 50 Minuten entfernt. Der Gastgeber organisiert einen privaten Transfer für bis zu 4 Personen für 60 €. Soll ich ihn anfragen?", "it": "L'aeroporto di Pola è a circa 50 minuti in auto. L'host può organizzare un transfer privato fino a 4 persone a 60 €. Lo richiedo?", "hr": "Zračna luka Pula je oko 50 minuta autom. Domaćin može organizirati privatni transfer do 4 osobe za 60 €. Da ga zatražim?"}}, {"re": "hot water|shower|air ?con|klima|warmwasser|dusche|acqua calda|doccia|aria condizionata|topla voda|tuš|ne radi|doesn't work|broken|kaputt", "kind": "handoff", "a": {"en": "Sorry about that! Please check the switch in the bathroom (boiler) or the remote (air-con). I've also let your host know, so they can help right away.", "de": "Das tut mir leid! Bitte prüfe den Schalter im Bad (Boiler) oder die Fernbedienung (Klima). Ich habe auch den Gastgeber informiert, damit er gleich hilft.", "it": "Mi dispiace! Controlla l'interruttore in bagno (boiler) o il telecomando (aria condizionata). Ho avvisato anche l'host, così può aiutarti subito.", "hr": "Žao mi je! Provjerite prekidač u kupaonici (bojler) ili daljinski (klima). Javio sam i domaćinu da Vam odmah pomogne."}}], "fallback": {"en": "Good question! I don't have that in my notes, so I've forwarded it to your host. They'll reply here shortly.", "de": "Gute Frage! Das steht nicht in meinen Infos, ich habe es an den Gastgeber weitergeleitet. Er antwortet dir gleich hier.", "it": "Bella domanda! Non ce l'ho nelle mie note, l'ho inoltrata all'host. Ti risponderà qui a breve.", "hr": "Dobro pitanje! To nemam u bilješkama, pa sam proslijedio domaćinu. Uskoro će Vam odgovoriti ovdje."}};
+document.getElementById('wa').href='https://wa.me/420607525413?text='+encodeURIComponent(D.wa);
+document.getElementById('mail').href='mailto:lukydonner1132@gmail.com?subject='+encodeURIComponent(D.mailsub);
+const HINTS={
+ es:/\b(dónde|donde|qué|cómo|puedo|hay|por favor|gracias|tengo|vuelo|aparcar|necesito|hola|playa)\b|¿|ñ/i,
+ de:/\b(wo|ist|der|die|das|ich|wir|kann|bitte|danke|nicht|gibt|flug|parken|nächste|hallo|skipass)\b|ß|ä|ü/i,
+ fr:/\b(où|est|je|nous|peux|merci|pas|vol|garer|eau|chaude|bonjour|plage)\b|ç|è|ê|à/i,
+ pt:/\b(onde|eu|posso|obrigad[oa]|não|voo|estacionar|água|olá|praia)\b|ã|õ/i,
+ it:/\b(dove|è|posso|grazie|non|volo|parcheggio|acqua|calda|ciao|spiaggia)\b/i,
+ hr:/\b(gdje|kako|mogu|hvala|molim|parking|plaža|bok|ima li)\b|č|ć|đ|š|ž/i,
+ cs:/\b(kde|jak|můžu|prosím|děkuji|díky|nefunguje|parkovat|ahoj)\b|ř|ě|ů/i,
+ nl:/\b(waar|hoe|kan|ik|bedankt|alsjeblieft|parkeren|strand|hallo)\b/i
+};
+function detectLang(t){let best='en',bs=0;for(const [l,re] of Object.entries(HINTS)){if(!D.langs.includes(l))continue;const s=(t.match(new RegExp(re.source,'gi'))||[]).length;if(s>bs){best=l;bs=s}}return best}
+const TOPICS=D.topics.map(t=>({re:new RegExp(t.re,'i'),kind:t.kind,a:t.a}));
+function answer(q){const l=detectLang(q);for(const t of TOPICS){if(t.re.test(q))return{text:t.a[l]||t.a.en,kind:t.kind||'normal'}}return{text:D.fallback[l]||D.fallback.en,kind:'handoff'}}
+const log=document.getElementById('log');let busy=false;
+function add(text,who,kind){const d=document.createElement('div');d.className='g-msg '+who+(kind&&kind!=='normal'?' '+kind:'');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function ask(t){t=t.trim();if(!t||busy)return;add(t,'me');const p=add('…','bot');busy=true;document.getElementById('q').value='';const a=answer(t);setTimeout(()=>{p.textContent=a.text;if(a.kind!=='normal')p.classList.add(a.kind);busy=false;log.scrollTop=log.scrollHeight},700)}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();ask(document.getElementById('q').value)});
+add(D.hello,'bot');
+D.chips.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>ask(c);document.getElementById('chips').appendChild(b)});
+D.extras.forEach(x=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span class="g-name"></span><span class="g-price"></span><span class="g-what"></span>';b.children[0].textContent=x.name;b.children[1].textContent=x.price||'';b.children[2].textContent=x.what;b.onclick=()=>{ask(x.ask);document.getElementById('chat').scrollIntoView({behavior:'smooth',block:'center'})};document.getElementById('extras').appendChild(b)});
+</script>
+</body>
+</html>
