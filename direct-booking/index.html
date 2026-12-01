@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Azulejo · Book Direct</title>
+<meta name="description" content="Example of a direct-booking website for a short-term rental: photos, availability request, best price when booking direct.">
+<meta property="og:title" content="Casa Azulejo · Book Direct (example)">
+<meta property="og:description" content="Example direct-booking website for a holiday apartment. Guests book with you, you skip the platform fees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#faf8f4;--surface:#fff;--fg:#1d2430;--muted:#606a78;--line:#e3ded4;--accent:#1f4e9c;--on-accent:#fff;--accent-soft:#e9eef8;--good:#2c7a47;--good-soft:#e6f4ea}
+@media (prefers-color-scheme:dark){:root{--bg:#11151c;--surface:#181e28;--fg:#ebeff5;--muted:#9ba6b5;--line:#2b3441;--accent:#8db0ee;--on-accent:#11151c;--accent-soft:#1d2a3d;--good:#7fd39a;--good-soft:#1a3324}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Work Sans',system-ui,sans-serif;font-size:15px;line-height:1.55}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;margin:0;text-wrap:balance}
+.banner{background:var(--fg);color:var(--bg);font-size:13px;padding:9px 16px;text-align:center}
+.banner a{color:inherit;font-weight:600}
+nav{max-width:1000px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-family:'Fraunces',Georgia,serif;font-weight:650;font-size:20px}
+nav a.book{font-weight:600;color:var(--on-accent);background:var(--accent);padding:8px 14px;border-radius:9px;text-decoration:none;white-space:nowrap}
+.gallery{max-width:1000px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:170px 170px;gap:8px}
+.gallery div{border-radius:12px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:600;font-size:13px;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.g1{grid-row:span 2;background:linear-gradient(135deg,#7fa7c9,#2f5f8e)}.g2{background:linear-gradient(135deg,#d9a35f,#a8653a)}.g3{background:linear-gradient(135deg,#9bbf8a,#4f7f43)}.g4{background:linear-gradient(135deg,#e2c6a0,#b08a5c)}.g5{background:linear-gradient(135deg,#b6b2c9,#6f6a8f)}
+@media (max-width:640px){.gallery{grid-template-columns:1fr 1fr;grid-template-rows:190px 110px 110px}.g1{grid-column:span 2;grid-row:auto}}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 48px;display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start}
+@media (max-width:780px){.wrap{grid-template-columns:1fr}}
+.main{display:grid;gap:26px;min-width:0}
+.main h1{font-size:32px;font-weight:650}
+.sub{color:var(--muted);margin-top:6px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.facts span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px}
+h2{font-size:22px;font-weight:500;margin-bottom:10px}
+.main p{margin:0 0 8px}
+.amen{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;padding:0;margin:0;list-style:none}
+.amen li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.reviews{display:grid;gap:10px}
+.rev{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.rev p{margin:0 0 6px}
+.rev small{color:var(--muted)}
+.box{position:sticky;top:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.price{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.price small{font-size:14px;font-weight:400;color:var(--muted)}
+.save{background:var(--good-soft);color:var(--good);font-weight:600;font-size:13px;padding:8px 10px;border-radius:9px}
+.box label{display:grid;gap:4px;font-size:13px;font-weight:500}
+.box input,.box select{font:inherit;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--fg);min-width:0;width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.box button{font:inherit;font-weight:600;padding:12px;border-radius:10px;border:0;background:var(--accent);color:var(--on-accent);cursor:pointer}
+.calc{font-size:14px;display:grid;gap:4px;font-variant-numeric:tabular-nums}
+.calc div{display:flex;justify-content:space-between}
+.calc .tot{font-weight:600;border-top:1px solid var(--line);padding-top:6px}
+.ok{display:none;background:var(--good-soft);color:var(--good);padding:10px;border-radius:9px;font-size:14px}
+.host{background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:20px;display:grid;gap:10px;max-width:1000px;margin:0 16px 40px}
+@media (min-width:1032px){.host{margin:0 auto 40px}}
+.host p{margin:0}
+.host ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;font-weight:600;padding:11px 18px;border-radius:10px;text-decoration:none;border:1px solid var(--line);color:var(--fg);background:var(--bg)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.muted{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="banner">Example of a direct-booking website (fictional apartment). <a href="#for-hosts">Want one for your place?</a></div>
+<nav><div class="logo">Casa Azulejo</div><a class="book" href="#book">Check availability</a></nav>
+<div class="gallery" aria-label="Photos"><div class="g1">River view</div><div class="g2">Living room</div><div class="g3">Bedroom</div><div class="g4">Kitchen</div><div class="g5">Alfama street</div></div>
+<div class="wrap">
+  <div class="main">
+    <header>
+      <h1>A bright Alfama flat with a view of the river</h1>
+      <div class="sub">Alfama, Lisbon · Hosted by Ana</div>
+      <div class="facts"><span>2 guests</span><span>1 bedroom</span><span>Self check-in</span><span>★ 4.90 · 128 reviews</span></div>
+    </header>
+    <section><h2>About the flat</h2><p>Wake up to the Tagus from your window. A quiet one-bedroom in the heart of old Lisbon, 4 minutes from tram 28 and Miradouro de Santa Luzia.</p><p>Fast Wi-Fi with a proper desk, a fully equipped kitchen and a digital guest guide with a concierge chat in your language.</p></section>
+    <section><h2>What's included</h2><ul class="amen"><li>Fast Wi-Fi + desk</li><li>Full kitchen</li><li>Washing machine</li><li>Air conditioning</li><li>Self check-in from 15:00</li><li>Luggage storage</li></ul></section>
+    <section><h2>What guests say</h2><div class="reviews">
+      <div class="rev"><p>"The view in the morning is unreal, and Ana answered every question within minutes."</p><small>Sample review · imported from your platform reviews</small></div>
+      <div class="rev"><p>"Perfect location, very clean, and the guide made everything easy."</p><small>Sample review · imported from your platform reviews</small></div>
+    </div></section>
+    <section><h2>Location</h2><p>Rua de São Miguel, Alfama. Tram 28 in 4 minutes, Baixa in 12 minutes on foot, airport about 25 minutes by taxi.</p></section>
+  </div>
+  <aside class="box" id="book" aria-label="Booking">
+    <div class="price">€92 <small>/ night</small></div>
+    <div class="save">Book direct: best price, no platform service fee</div>
+    <form id="f">
+      <div class="row"><label>Arrival<input type="date" id="a" required></label><label>Departure<input type="date" id="d" required></label></div>
+      <label style="margin-top:8px">Guests<select id="g"><option>1</option><option selected>2</option></select></label>
+      <div class="calc" id="calc" style="margin-top:10px"></div>
+      <label style="margin-top:8px">Email<input type="email" id="e" placeholder="you@example.com" required></label>
+      <button type="submit" style="margin-top:10px;width:100%">Request to book</button>
+    </form>
+    <div class="ok" id="ok">Thanks! Ana will confirm your dates and send a secure payment link within a few hours. (Demo: no request was sent.)</div>
+    <p class="muted">Same flat on Airbnb: about 14–15% more for you, the guest, in service fees.</p>
+  </aside>
+</div>
+<section class="host" id="for-hosts">
+  <h2>For hosts: your own booking website</h2>
+  <p>Every booking through Airbnb or Booking costs you around 15% (host fee plus the guest's service fee that makes you look more expensive). Returning guests, friends of guests and people who find you on Google or Instagram can book with you directly instead.</p>
+  <ul>
+    <li>Your photos, your colours, your domain (e.g. casa-azulejo.com)</li>
+    <li>Availability request and secure payment link, no technical work for you</li>
+    <li>Your best reviews and a clear "book direct" price</li>
+    <li>Put the link in your guest guide, your Instagram and your Google profile</li>
+  </ul>
+  <p>Example: 20 direct nights a year at €92 saves you about €275 in fees, every year.</p>
+  <div class="btns"><a class="btn primary" id="wa" target="_blank" rel="noreferrer">WhatsApp Lukas</a><a class="btn" id="mail">Email</a></div>
+  <p class="muted">Also available: a <a href="../listing-makeover/">listing makeover</a> and a <a href="../">multilingual guest guide</a>.</p>
+</section>
+<script>
+document.getElementById('wa').href='https://wa.me/420607525413?text='+encodeURIComponent('Hi Lukas, I saw the direct-booking website example. Could you make one for my place?');
+document.getElementById('mail').href='mailto:lukydonner1132@gmail.com?subject='+encodeURIComponent('Direct-booking website');
+const a=document.getElementById('a'),d=document.getElementById('d'),c=document.getElementById('calc');
+const t=new Date();const iso=x=>x.toISOString().slice(0,10);const add=(x,n)=>{const y=new Date(x);y.setDate(y.getDate()+n);return y};
+a.value=iso(add(t,14));d.value=iso(add(t,17));a.min=d.min=iso(t);
+function calc(){const n=Math.round((new Date(d.value)-new Date(a.value))/864e5);if(!(n>0)){c.innerHTML='<div>Choose your dates</div>';return}
+const s=n*92,clean=25,tot=s+clean,ab=Math.round(tot*1.142);c.innerHTML=`<div><span>€92 × ${n} nights</span><span>€${s}</span></div><div><span>Cleaning</span><span>€${clean}</span></div><div class="tot"><span>Total direct</span><span>€${tot}</span></div><div class="muted"><span>Same stay on Airbnb</span><span>≈ €${ab}</span></div>`}
+a.onchange=d.onchange=calc;calc();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('f').style.display='none';document.getElementById('ok').style.display='block'});
+</script>
+</body>
+</html>

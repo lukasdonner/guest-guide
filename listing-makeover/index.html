@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listing Makeover · Example</title>
+<meta name="description" content="Before and after: how a short-term rental listing gets a new title, description, photo order and pricing based on nearby competitors.">
+<meta property="og:title" content="Listing Makeover · Example">
+<meta property="og:description" content="Before and after: new title, description, photo order and competitor-based pricing for an Airbnb/Booking listing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f6f7f9;--surface:#fff;--fg:#1c2433;--muted:#5d6878;--line:#dde2ea;--accent:#1f4e9c;--accent-soft:#e8eef8;--bad:#b3412e;--bad-soft:#fbecea;--good:#2c7a47;--good-soft:#e6f4ea;--ochre:#c58a17}
+@media (prefers-color-scheme:dark){:root{--bg:#10151d;--surface:#171e29;--fg:#e8edf4;--muted:#9aa6b6;--line:#2a3442;--accent:#8db0ee;--accent-soft:#1d2a3d;--bad:#ee8f7f;--bad-soft:#3a201c;--good:#7fd39a;--good-soft:#1a3324;--ochre:#e2b153}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Work Sans',system-ui,sans-serif;font-size:15px;line-height:1.55}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;margin:0;text-wrap:balance}
+.banner{background:var(--fg);color:var(--bg);font-size:13px;padding:9px 16px;text-align:center}
+.banner a{color:inherit;font-weight:600}
+.wrap{max-width:880px;margin:0 auto;padding:22px 16px 48px;display:grid;gap:30px}
+.hero h1{font-size:34px;font-weight:650;margin:6px 0 8px}
+.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hero p{margin:0;color:var(--muted);max-width:60ch}
+h2{font-size:22px;font-weight:500;margin-bottom:12px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;margin-bottom:8px}
+.before .tag{background:var(--bad-soft);color:var(--bad)}
+.after .tag{background:var(--good-soft);color:var(--good)}
+.after{border-color:var(--good)}
+.title{font-weight:600;font-size:17px}
+.why{font-size:13px;color:var(--muted);margin-top:8px}
+.desc p{margin:0 0 8px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}
+.ph{aspect-ratio:4/3;border-radius:8px;display:flex;align-items:flex-end;padding:6px;font-size:11px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.ph.n1{background:linear-gradient(135deg,#d9a35f,#a8653a)}.ph.n2{background:linear-gradient(135deg,#7fa7c9,#3d6a95)}.ph.n3{background:linear-gradient(135deg,#9bbf8a,#4f7f43)}
+.ph.n4{background:linear-gradient(135deg,#c7c2b8,#8f887c)}.ph.n5{background:linear-gradient(135deg,#e2c6a0,#b08a5c)}.ph.n6{background:linear-gradient(135deg,#b6b2c9,#6f6a8f)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td.num,th.num{text-align:right}
+tr.you td{font-weight:600;background:var(--accent-soft)}
+.scroll{overflow-x:auto}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.step b{display:block;font-family:'Fraunces',Georgia,serif;font-size:18px;font-weight:500;margin-bottom:4px}
+.step{color:var(--muted)}
+.cta{background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:20px;display:grid;gap:10px}
+.cta p{margin:0}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;font-weight:600;padding:11px 18px;border-radius:10px;text-decoration:none;border:1px solid var(--line);color:var(--fg);background:var(--bg)}
+.btn.primary{background:var(--accent);color:var(--surface);border-color:transparent}
+.foot{font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="banner">Example makeover of a fictional listing. <a href="#get">Want this for your listing?</a></div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Listing makeover · example</div>
+    <h1>Same apartment. A listing that gets clicked and booked.</h1>
+    <p>I rewrite your title and description, reorder your photos and check your prices against similar places nearby. You get everything ready to paste into Airbnb or Booking. No call needed.</p>
+  </header>
+
+  <section>
+    <h2>1. Title</h2>
+    <div class="pair">
+      <div class="card before"><span class="tag">Before</span><div class="title">Nice apartment in Lisbon center</div><div class="why">Says nothing a guest can't assume. Looks like hundreds of others in the search results.</div></div>
+      <div class="card after"><span class="tag">After</span><div class="title">Alfama flat with river view · 4 min to the tram 28</div><div class="why">Leads with what makes it different (view, location) and what guests search for.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Description</h2>
+    <div class="pair">
+      <div class="card before desc"><span class="tag">Before</span><p>Apartment with 1 bedroom, living room, kitchen and bathroom. Wifi. Close to everything. Please respect the neighbours. No smoking.</p><div class="why">A list of rooms. The first two lines (all that guests see in the app) don't sell anything.</div></div>
+      <div class="card after desc"><span class="tag">After</span><p><b>Wake up to the Tagus from your window.</b> A bright, quiet one-bedroom in the heart of Alfama, a 4-minute walk from tram 28 and Miradouro de Santa Luzia.</p><p>Fast Wi-Fi and a proper desk for remote work, a fully equipped kitchen, and self check-in from 15:00.</p><p>Perfect for couples who want old Lisbon at the door and a calm place to come back to.</p><div class="why">Opens with the strongest moment of the stay, then answers the questions guests usually ask in messages.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Photo order</h2>
+    <div class="pair">
+      <div class="card before"><span class="tag">Before</span><div class="photos"><div class="ph n4">1 Bathroom</div><div class="ph n6">2 Hallway</div><div class="ph n5">3 Kitchen</div><div class="ph n1">4 Living room</div><div class="ph n3">5 Bedroom</div><div class="ph n2">6 River view</div></div><div class="why">The best photo is last. Guests scroll past after the first three.</div></div>
+      <div class="card after"><span class="tag">After</span><div class="photos"><div class="ph n2">1 River view</div><div class="ph n1">2 Living room</div><div class="ph n3">3 Bedroom</div><div class="ph n5">4 Kitchen</div><div class="ph n4">5 Bathroom</div><div class="ph n6">6 Hallway</div></div><div class="why">Cover photo = the reason to book. Then the rooms guests care about most.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Prices vs. similar places nearby</h2>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th>Listing (1 bedroom, Alfama)</th><th class="num">Rating</th><th class="num">Weekday</th><th class="num">Weekend</th></tr></thead>
+        <tbody>
+          <tr><td>Competitor A</td><td class="num">4.92</td><td class="num">€98</td><td class="num">€125</td></tr>
+          <tr><td>Competitor B</td><td class="num">4.85</td><td class="num">€92</td><td class="num">€118</td></tr>
+          <tr><td>Competitor C</td><td class="num">4.78</td><td class="num">€85</td><td class="num">€110</td></tr>
+          <tr class="you"><td>You today</td><td class="num">4.90</td><td class="num">€90</td><td class="num">€90</td></tr>
+          <tr class="you"><td>Suggested</td><td class="num">4.90</td><td class="num">€92</td><td class="num">€119</td></tr>
+        </tbody>
+      </table>
+      <p class="why">Example numbers. With the same price every day, this listing leaves money on the table every weekend. You also get suggested minimum stays and gap-night discounts.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="grid3">
+      <div class="card step"><b>1. Send your link</b>Your Airbnb or Booking link. That's all I need.</div>
+      <div class="card step"><b>2. Get your makeover</b>Within 48 hours: new title, description in your guests' main languages, photo order and a price table.</div>
+      <div class="card step"><b>3. Paste it in</b>Copy, paste, done. One round of changes included.</div>
+    </div>
+  </section>
+
+  <section class="cta" id="get">
+    <h2>Get this for your listing</h2>
+    <p>Send me your listing link on WhatsApp or by email and I'll send you the first suggestion for your title, so you can see the difference before deciding.</p>
+    <div class="btns"><a class="btn primary" id="wa" target="_blank" rel="noreferrer">WhatsApp Lukas</a><a class="btn" id="mail">Email</a></div>
+    <p class="why">Also available: a <a href="../direct-booking/">website for direct bookings</a> and a <a href="../">multilingual guest guide</a>.</p>
+  </section>
+  <footer class="foot">Lukas Donner · Listing makeovers for short-term rental hosts</footer>
+</main>
+<script>
+document.getElementById('wa').href='https://wa.me/420607525413?text='+encodeURIComponent('Hi Lukas, I saw the listing makeover example. Here is my listing: ');
+document.getElementById('mail').href='mailto:lukydonner1132@gmail.com?subject='+encodeURIComponent('Listing makeover');
+</script>
+</body>
+</html>
