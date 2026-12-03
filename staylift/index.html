@@ -221,17 +221,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section id="results"><div class="wrap">
-  <div class="eyebrow">Results</div>
-  <h2>Real hosts, real numbers</h2>
-  <p class="lead">Staylift is new, so instead of made-up reviews, this space is for the first hosts we work with: their before/after and what changed in their bookings.</p>
-  <div class="refs">
-    <div class="slot"><b>Your listing could be here</b><span>Before/after, the host's own words and booking numbers 30 days later.</span></div>
-    <div class="slot"><b>Coming soon</b><span>Case study from our first founding host.</span></div>
-  </div>
+<section id="offer"><div class="wrap">
+  <div class="eyebrow">December offer</div>
+  <h2>Full makeover for €29 instead of €79</h2>
+  <p class="lead">Photos, title, description, photo order and price check, all included. Valid for listings sent to us by 31 December. If you're happy with the result, we'd appreciate a short review.</p>
   <div class="founding">
-    <p><b>Founding hosts:</b> the first 3 hosts get the full makeover for <b>€29 instead of €79</b>, in exchange for an honest review and permission to show the before/after here.</p>
-    <a class="btn primary wa-founding" href="#contact">Apply on WhatsApp</a>
+    <p><b>€29</b> <s style="color:var(--muted)">€79</s> · pay only after you've seen the result.</p>
+    <a class="btn primary wa-founding" href="#contact">Get the December price</a>
   </div>
 </div></section>
 
@@ -278,7 +274,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 const wa=t=>'https://wa.me/420607525413?text='+encodeURIComponent(t);
 document.getElementById('wa').href=wa('Hi Lukas, I found Staylift. Here is my listing: ');
 document.querySelectorAll('.wa').forEach(a=>a.href=wa('Hi Lukas, I found Staylift. Here is my listing: '));
-document.querySelectorAll('.wa-founding').forEach(a=>a.href=wa('Hi Lukas, I would like to be a founding host. My listing: '));
+document.querySelectorAll('.wa-founding').forEach(a=>a.href=wa('Hi Lukas, I would like the December makeover offer. My listing: '));
 document.getElementById('mail').href='mailto:lukydonner1132@gmail.com?subject='+encodeURIComponent('Listing makeover')+'&body='+encodeURIComponent('Hi Lukas,\n\nhere is my listing: \n');
 const r=document.getElementById('cmpRange'),af=document.getElementById('cmpAfter'),bar=document.getElementById('cmpBar');
 r.addEventListener('input',()=>{af.style.clipPath='inset(0 0 0 '+r.value+'%)';bar.style.left=r.value+'%'});
