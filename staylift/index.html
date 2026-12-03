@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Staylift · Listing makeovers for hosts</title>
-<meta name="description" content="Staylift rewrites your Airbnb or Booking listing, reorders your photos and checks your prices. Ready to paste in 48 hours. Pay only if you like it.">
+<meta name="description" content="Staylift enhances your Airbnb or Booking photos, rewrites your listing and checks your prices. Ready to paste in 48 hours. Pay only if you like it.">
 <meta property="og:title" content="Staylift · More bookings from the same listing">
 <meta property="og:description" content="Listing makeovers, direct-booking websites and guest guides for short-term rental hosts.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=75&auto=format&fit=crop">
@@ -69,6 +69,8 @@ h2{font-size:32px;font-weight:500;margin:8px 0 12px}
 .ba .why{font-size:13px;color:var(--muted);margin-top:8px}
 .ba p{margin:0}
 h3.sub{font-size:20px;font-weight:500;margin-top:34px}
+.shot{aspect-ratio:3/2;border-radius:10px;background:url('https://images.unsplash.com/photo-1616862890964-fd20e9dd106d?w=900&q=75&auto=format&fit=crop') center/cover,#999}
+.shot.dim{filter:brightness(.62) saturate(.55) contrast(.9) sepia(.15);transform:rotate(-2deg) scale(1.06);clip-path:inset(3%)}
 .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .ph{aspect-ratio:4/3;border-radius:8px;display:flex;align-items:flex-end;padding:6px;font-size:11px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);background-size:cover;background-position:center;background-color:#888}
 .ph.n1{background-image:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55)),url('https://images.unsplash.com/photo-1656122381069-9ec666d95cf1?w=600&q=70&auto=format&fit=crop')}
@@ -113,12 +115,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div>
     <div class="eyebrow">For Airbnb &amp; Booking hosts</div>
     <h1>More bookings from the listing you already have.</h1>
-    <p>We rewrite your title and description, put your best photos first and check your prices against similar places nearby. Everything comes ready to paste, within 48 hours.</p>
+    <p>We make your photos brighter and sharper, rewrite your title and description, and check your prices against similar places nearby. Everything comes ready to upload, within 48 hours.</p>
     <div class="btns">
       <a class="btn primary wa" href="#contact">Send your listing on WhatsApp</a>
       <a class="btn" href="#example">See an example</a>
     </div>
-    <div class="promise"><span>Pay only if you like it</span><span>No calls needed</span><span>English + your guests' languages</span></div>
+    <div class="promise"><span>Photos enhanced</span><span>Pay only if you like it</span><span>No calls needed</span><span>English + your guests' languages</span></div>
   </div>
   <div class="mock" aria-label="Example of an improved listing card">
     <div class="img"></div>
@@ -135,9 +137,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="grid3">
     <div class="card main">
       <span class="badge">Start here</span>
-      <h3>Listing makeover</h3>
+      <h3>Photo &amp; listing makeover</h3>
       <div class="price">€79 <small>per listing, one-off</small></div>
       <ul>
+        <li><b>Up to 20 photos enhanced:</b> light, colour, straight lines</li>
         <li>New title guests actually click</li>
         <li>Description that answers questions before guests ask</li>
         <li>Photo order: the reason to book comes first</li>
@@ -165,6 +168,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <h2>Same apartment. A listing that gets booked.</h2>
   <p class="lead">An example on a sample Lisbon flat. Your makeover follows the same steps.</p>
 
+  <h3 class="sub">Photos</h3>
+  <div class="pair">
+    <div class="ba before"><span class="tag">Before</span><div class="shot dim"></div><div class="why">Dark, grey and tilted, as most phone photos come out.</div></div>
+    <div class="ba after"><span class="tag">After</span><div class="shot"></div><div class="why">Bright, warm and straight. The same room, but it looks like a place to book.</div></div>
+  </div>
+
   <h3 class="sub">Title</h3>
   <div class="pair">
     <div class="ba before"><span class="tag">Before</span><div class="title">Nice apartment in Lisbon center</div><div class="why">Looks like hundreds of others in search results.</div></div>
@@ -190,7 +199,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <h2>Three steps, all by message</h2>
   <div class="steps">
     <div class="step"><b>Send your link</b><p>Your Airbnb or Booking link on WhatsApp or email. That's all we need.</p></div>
-    <div class="step"><b>Get your makeover</b><p>Within 48 hours: title, description, photo order and price table, ready to paste.</p></div>
+    <div class="step"><b>Get your makeover</b><p>Within 48 hours: enhanced photos, title, description, photo order and price table.</p></div>
     <div class="step"><b>Pay if you like it</b><p>Happy with it? Pay €79 and paste it in. One round of changes included.</p></div>
   </div>
 </div></section>
@@ -213,6 +222,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="eyebrow">FAQ</div>
   <h2>Questions hosts ask</h2>
   <details><summary>Do you need my Airbnb login?</summary><p>No. We only need the public link to your listing. You paste the new text and photo order in yourself, which takes about 10 minutes.</p></details>
+  <details><summary>How do you get my photos?</summary><p>Send the originals by WhatsApp, email or a shared folder, or we take them from your listing. You get them back enhanced, ready to upload. We improve light, colour and angles; we never add or remove things in the room.</p></details>
   <details><summary>What if I don't like the result?</summary><p>Then you don't pay. You get one round of changes first, and if it's still not right for you, no charge.</p></details>
   <details><summary>Which platforms and languages?</summary><p>Airbnb, Booking.com and Vrbo. Text in English plus the main languages of your guests (for example German, French, Spanish, Italian, Portuguese or Czech).</p></details>
   <details><summary>Do I have to get on a call?</summary><p>No. Everything happens by WhatsApp or email, whenever it suits you.</p></details>
