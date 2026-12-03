@@ -69,6 +69,15 @@ h2{font-size:32px;font-weight:500;margin:8px 0 12px}
 .ba .why{font-size:13px;color:var(--muted);margin-top:8px}
 .ba p{margin:0}
 h3.sub{font-size:20px;font-weight:500;margin-top:34px}
+.cmp{position:relative;aspect-ratio:3/2;border-radius:16px;overflow:hidden;margin-top:14px;background:#ccc;user-select:none;box-shadow:0 18px 40px -24px rgba(120,70,30,.5)}
+.cmp-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1616862890964-fd20e9dd106d?w=1400&q=85&auto=format&fit=crop') center/cover}
+.before-img{filter:brightness(.66) contrast(.82) saturate(.6) sepia(.18) hue-rotate(-8deg) blur(1.2px)}
+.after-img{filter:brightness(1.07) contrast(1.08) saturate(1.18) url(#sharpen);clip-path:inset(0 0 0 50%)}
+.cmp-bar{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.cmp-bar span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:var(--accent);display:grid;place-items:center;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.cmp-l,.cmp-r{position:absolute;top:12px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;pointer-events:none}
+.cmp-l{left:12px}.cmp-r{right:12px;background:var(--accent)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .shot{aspect-ratio:3/2;border-radius:10px;background:url('https://images.unsplash.com/photo-1616862890964-fd20e9dd106d?w=900&q=75&auto=format&fit=crop') center/cover,#999}
 .shot.dim{filter:brightness(.62) saturate(.55) contrast(.9) sepia(.15);transform:rotate(-2deg) scale(1.06);clip-path:inset(3%)}
 .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -102,6 +111,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="sharpen"><feConvolveMatrix order="3" kernelMatrix="0 -0.35 0 -0.35 2.4 -0.35 0 -0.35 0" preserveAlpha="true"/></filter></svg>
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--accent)"/><path d="M18 40l14-14 14 14" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Staylift</a>
   <div class="links">
@@ -169,9 +179,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <p class="lead">An example on a sample Lisbon flat. Your makeover follows the same steps.</p>
 
   <h3 class="sub">Photos</h3>
+  <div class="cmp" id="cmp">
+    <div class="cmp-img before-img"></div>
+    <div class="cmp-img after-img" id="cmpAfter"></div>
+    <div class="cmp-bar" id="cmpBar"><span>⇆</span></div>
+    <span class="cmp-l">Before: phone photo</span><span class="cmp-r">After: Staylift edit</span>
+    <input type="range" min="0" max="100" value="50" id="cmpRange" aria-label="Drag to compare before and after">
+  </div>
   <div class="pair">
-    <div class="ba before"><span class="tag">Before</span><div class="shot dim"></div><div class="why">Dark, grey and tilted, as most phone photos come out.</div></div>
-    <div class="ba after"><span class="tag">After</span><div class="shot"></div><div class="why">Bright, warm and straight. The same room, but it looks like a place to book.</div></div>
+    <div class="ba before"><span class="tag">Before</span><div class="why">Dark, grey and soft. Colours look dull and the room feels small.</div></div>
+    <div class="ba after"><span class="tag">After</span><div class="why">Brighter light, true colours, sharper detail. Same room, nothing added or removed.</div></div>
   </div>
 
   <h3 class="sub">Title</h3>
@@ -263,6 +280,8 @@ document.getElementById('wa').href=wa('Hi Lukas, I found Staylift. Here is my li
 document.querySelectorAll('.wa').forEach(a=>a.href=wa('Hi Lukas, I found Staylift. Here is my listing: '));
 document.querySelectorAll('.wa-founding').forEach(a=>a.href=wa('Hi Lukas, I would like to be a founding host. My listing: '));
 document.getElementById('mail').href='mailto:lukydonner1132@gmail.com?subject='+encodeURIComponent('Listing makeover')+'&body='+encodeURIComponent('Hi Lukas,\n\nhere is my listing: \n');
+const r=document.getElementById('cmpRange'),af=document.getElementById('cmpAfter'),bar=document.getElementById('cmpBar');
+r.addEventListener('input',()=>{af.style.clipPath='inset(0 0 0 '+r.value+'%)';bar.style.left=r.value+'%'});
 </script>
 </body>
 </html>
