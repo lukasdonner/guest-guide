@@ -36,6 +36,7 @@ h2{font-size:22px;font-weight:500;margin-bottom:10px}.main p{margin:0 0 8px}
 .btn.p{background:#25d366;color:#fff;border-color:transparent}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}"""
 def page(s):
+    s['imgs']=[u for u in s['imgs'] if not (u.startswith('https://cdn.kudyznudy') and u.endswith('.jpg'))]
     gal=''.join(f'<div style="background-image:url(\'{u}\')" role="img" aria-label="Fotka {e(s["name"])}"></div>' for u in s['imgs'][:5])
     facts=''.join(f'<span>{e(f)}</span>' for f in s['facts'])
     about=''.join(f'<p>{e(p)}</p>' for p in s['about'])
