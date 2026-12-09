@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ca Bambú · Guest Guide</title>
+<meta property="og:title" content="Ca Bambú · Guest Guide">
+<meta property="og:description" content="Guest guide for Ca Bambú">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0}
+.g-root{--g-bg:216 20% 97%;--g-surface:0 0% 100%;--g-fg:215 27% 15%;--g-muted:214 12% 42%;--g-line:216 22% 89%;--g-accent:218 67% 37%;--g-accent-soft:216 52% 94%;--g-ochre:39 76% 45%;--g-green:140 49% 36%;--g-on-accent:0 0% 100%;--g-banner:215 27% 15%;--g-on-banner:0 0% 100%;background:hsl(var(--g-bg));color:hsl(var(--g-fg));font-family:'Work Sans',system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
+@media (prefers-color-scheme:dark){.g-root{--g-bg:216 26% 9%;--g-surface:216 26% 13%;--g-fg:216 28% 93%;--g-muted:215 15% 66%;--g-line:216 22% 21%;--g-accent:218 72% 75%;--g-accent-soft:217 32% 18%;--g-ochre:39 72% 58%;--g-green:140 44% 56%;--g-on-accent:216 26% 9%;--g-banner:216 28% 93%;--g-on-banner:216 26% 9%}}
+.g-banner{background:hsl(var(--g-banner));color:hsl(var(--g-on-banner));font-size:13px;padding:9px 16px;text-align:center}
+.g-banner a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.g-wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:22px}
+.g-root h1,.g-root h2{font-family:'Fraunces',Georgia,serif;margin:0;text-wrap:balance}
+.g-root h2{font-weight:500;font-size:20px;margin-bottom:8px}
+.g-hero{position:relative;overflow:hidden;border-radius:14px;background:var(--g-hero,hsl(218 67% 37%));color:#fff;padding:22px 20px 20px}
+.g-hero::after{content:'';position:absolute;right:-30px;top:-30px;width:150px;height:150px;opacity:.18;background:radial-gradient(circle at 50% 50%,transparent 28%,#fff 29% 33%,transparent 34%),conic-gradient(from 45deg,#fff 0 25%,transparent 0 50%,#fff 0 75%,transparent 0);background-size:50px 50px}
+.g-eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.g-hero h1{font-weight:650;font-size:30px;margin:4px 0 6px}
+.g-hero p{margin:0;opacity:.92;max-width:40ch}
+.g-stay{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:13px}
+.g-stay b{font-weight:600}
+.g-info{background:hsl(var(--g-surface));border:1px solid hsl(var(--g-line));border-radius:12px}
+.g-info details{border-top:1px solid hsl(var(--g-line))}
+.g-info details:first-child{border-top:0}
+.g-info summary{cursor:pointer;list-style:none;padding:13px 16px;display:flex;justify-content:space-between;gap:12px;font-weight:500}
+.g-info summary::-webkit-details-marker{display:none}
+.g-info summary span:last-child{color:hsl(var(--g-muted));font-weight:400;font-size:13px;text-align:right}
+.g-info .g-body{padding:0 16px 14px;color:hsl(var(--g-muted))}
+.g-info .g-body p{margin:0 0 6px}
+.g-root code{font-family:ui-monospace,Menlo,monospace;background:hsl(var(--g-accent-soft));color:hsl(var(--g-fg));padding:1px 6px;border-radius:5px}
+.g-sub{margin:-4px 0 10px;color:hsl(var(--g-muted));font-size:13px}
+.g-extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.g-extras button{font:inherit;text-align:left;display:grid;gap:2px;padding:12px 14px;border-radius:12px;border:1px solid hsl(var(--g-line));background:hsl(var(--g-surface));color:hsl(var(--g-fg));cursor:pointer}
+.g-extras button:hover{border-color:hsl(var(--g-green))}
+.g-name{font-weight:600}
+.g-price{color:hsl(var(--g-green));font-weight:600;font-variant-numeric:tabular-nums}
+.g-what{font-size:13px;color:hsl(var(--g-muted))}
+.g-chat{background:hsl(var(--g-surface));border:1px solid hsl(var(--g-line));border-radius:12px;display:grid}
+.g-chat-head{padding:14px 16px 10px;border-bottom:1px solid hsl(var(--g-line))}
+.g-chat-head h2{margin:0}
+.g-chat-head p{margin:2px 0 0;font-size:13px;color:hsl(var(--g-muted))}
+.g-log{padding:14px 16px;display:grid;gap:10px;max-height:420px;overflow-y:auto;min-width:0}
+.g-msg{max-width:85%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.g-msg.bot{background:hsl(var(--g-accent-soft));justify-self:start;border-bottom-left-radius:4px}
+.g-msg.me{background:hsl(var(--g-accent));color:hsl(var(--g-on-accent));justify-self:end;border-bottom-right-radius:4px}
+.g-msg.handoff{border-left:3px solid hsl(var(--g-ochre))}
+.g-msg.extra{border-left:3px solid hsl(var(--g-green))}
+.g-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.g-chips button{font:inherit;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid hsl(var(--g-line));background:hsl(var(--g-bg));color:hsl(var(--g-fg));cursor:pointer}
+.g-chips button:hover{border-color:hsl(var(--g-accent))}
+.g-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid hsl(var(--g-line))}
+.g-form input{flex:1;min-width:0;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid hsl(var(--g-line));background:hsl(var(--g-bg));color:hsl(var(--g-fg))}
+.g-form button{font:inherit;font-weight:600;padding:10px 16px;border-radius:10px;border:0;background:hsl(var(--g-accent));color:hsl(var(--g-on-accent));cursor:pointer}
+.g-note{font-size:12px;color:hsl(var(--g-muted));padding:0 16px 12px}
+.g-legend{display:flex;gap:14px;flex-wrap:wrap}
+.g-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.g-host{background:hsl(var(--g-surface));border:2px solid hsl(var(--g-accent));border-radius:14px;padding:20px;display:grid;gap:10px}
+.g-host p{margin:0}
+.g-host ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+.g-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.g-btn{display:inline-flex;align-items:center;font-weight:600;padding:11px 18px;border-radius:10px;text-decoration:none;border:1px solid hsl(var(--g-line));color:hsl(var(--g-fg));background:hsl(var(--g-bg))}
+.g-btn.primary{background:hsl(var(--g-accent));color:hsl(var(--g-on-accent));border-color:transparent}
+.g-footer{font-size:12px;color:hsl(var(--g-muted));text-align:center}
+.g-root :focus-visible{outline:2px solid hsl(var(--g-accent));outline-offset:2px}
+</style>
+<style>.g-root{  }</style>
+</head>
+<body>
+<div class="g-root" style="--g-hero:linear-gradient(135deg,#2f6f5e,#7aa874)">
+  <div class="g-banner">Demo guide prepared for Ca Bambú (Mar Bay). Wi-Fi code and extra prices are examples. <a href="#for-hosts">For Francesca</a></div>
+  <main class="g-wrap">
+    <header class="g-hero">
+      <div class="g-eyebrow">Jávea · Vía Augusta · Mar Bay</div>
+      <h1>Welcome to Ca Bambú</h1>
+      <p>Everything for your stay in Jávea, plus a concierge that answers in your language, day or night.</p>
+      <div class="g-stay"><span>Check-in <b>15:00–20:00</b></span><span>Check-out <b>by 11:00</b></span><span>Beach <b>400 m</b></span></div>
+    </header>
+    <section>
+      <h2>Quick info</h2>
+      <div class="g-info">
+        <details><summary><span>Arrival</span><span>15:00–20:00</span></summary><div class="g-body"><p>Check-in is from 15:00 to 20:00. You can park right in front of the apartment, and a private door from the street leads straight to your terrace, handy for luggage and shopping. Please send us an ID or passport before arrival for the official registration.</p></div></details>
+        <details><summary><span>Wi-Fi</span><span>Fibre, both floors</span></summary><div class="g-body"><p>High-speed fibre Wi-Fi on both floors. Network <code>CaBambu</code>, password <code>welcome2026</code> (example).</p></div></details>
+        <details><summary><span>The apartment</span><span>2 floors, up to 5 guests</span></summary><div class="g-body"><p>Ground floor: open kitchen (dishwasher, oven, Dolce Gusto and a second coffee maker, juicer, blender), bright living room with 55" TV and electric shutters, guest toilet (hot-water heater and cleaning supplies are here). Upstairs: bunk-bed room, bathroom with shower, and the main bedroom (160 cm bed, 35" TV, en-suite). A travel cot and high chair are available.</p></div></details>
+        <details><summary><span>Pool &amp; beach</span><span>Community pool</span></summary><div class="g-body"><p>Vía Augusta has a large communal pool and a children's pool, with grass and straw umbrellas for guests. Beach chairs and an umbrella from Ca Bambú can go to the pool or the beach. Montañar (pebbles) 400 m, Arenal 1 km, La Grava (Port) about 2.3 km.</p></div></details>
+        <details><summary><span>Shops &amp; essentials</span><span>Mercadona 250 m</span></summary><div class="g-body"><p>Mercadona is 250 m away on foot. Supercor, Lidl and Aldi are a little further. Beaches, restaurants, shops and a pharmacy are all walkable, so you don't need a car.</p></div></details>
+        <details><summary><span>House rules</span><span>No parties</span></summary><div class="g-body"><p>No smoking inside, no parties or events, no groups under 25. Pets on request. Check-out by 11:00.</p></div></details>
+      </div>
+    </section>
+    <section>
+      <h2>Make your stay easier</h2>
+      <p class="g-sub">Tap to request. Francesca confirms and sends a payment link.</p>
+      <div class="g-extras" id="extras"></div>
+    </section>
+    <section class="g-chat" aria-label="Concierge chat" id="chat">
+      <div class="g-chat-head"><h2>Ask the concierge</h2><p>Write in any language. Anything it can&#x27;t answer goes straight to Francesca.</p></div>
+      <div class="g-log" id="log" aria-live="polite"></div>
+      <div class="g-chips" id="chips"></div>
+      <form class="g-form" id="form"><input id="q" autocomplete="off" placeholder="Type your question…" aria-label="Your question"><button type="submit" id="send">Send</button></form>
+      <div class="g-note g-legend"><span><span class="g-dot" style="background:hsl(var(--g-ochre))"></span>Passed to the host</span><span><span class="g-dot" style="background:hsl(var(--g-green))"></span>Paid extra requested</span></div>
+    </section>
+    <section class="g-host" id="for-hosts">
+<h2>For Francesca: this is what your welcome manual looks like as a link</h2><p>I'm Lukas from Staylift. I built this from the public Ca Bambú listing so you can see it with your own property. Your PDF stays as it is; guests simply get this one link in the booking message, or scan a QR code in the apartment.</p><ul><li>Guests ask in English, Spanish, French or Dutch and get the answer at 2 am, from your own information</li><li>Anything it doesn't know is passed to you</li><li>Late check-out, airport transfer or a welcome pack can be requested in one tap</li><li>Same look as Mar Bay: your colours, logo and photos</li></ul><p>Send me one villa PDF and I'll set it up exactly from it. You pay only once you like it and want to use it.</p>
+      <div class="g-cta">
+        <a class="g-btn primary" id="wa" target="_blank" rel="noreferrer">WhatsApp Lukas</a>
+        <a class="g-btn" id="mail">Email</a>
+      </div>
+    </section>
+    <footer class="g-footer">Ca Bambú (demo) · Vía Augusta, Jávea · Mar Bay +34 622 508 008 · Emergency 112</footer>
+  </main>
+</div>
+<script>
+const D={"wa": "Hi Lukas, I saw the Ca Bambú guest guide.", "mailsub": "Guest guide Ca Bambú", "langs": ["es", "fr", "nl"], "hello": "Hi! I'm the Ca Bambú concierge. Ask me anything about your stay, in any language.", "chips": ["Can we stay longer on our last day?", "¿Dónde está la playa más cercana?", "Où est le supermarché ?", "Waar kan ik parkeren?"], "extras": [{"name": "Late check-out", "price": "€30", "what": "Stay until 14:00", "ask": "I'd like the late check-out until 14:00, please."}, {"name": "Airport transfer", "price": "€90", "what": "Alicante airport, up to 5", "ask": "I'd like to book the airport transfer."}, {"name": "Welcome pack", "price": "€35", "what": "Local wine, oranges, breakfast basics", "ask": "I'd like the welcome pack, please."}, {"name": "Mid-stay clean", "price": "€60", "what": "Fresh towels and sheets", "ask": "I'd like to book a mid-stay clean, please."}], "topics": [{"re": "i'd like|request|book|quiero|reservar|me gustaría|je voudrais|réserver|ik wil|boeken|graag", "kind": "extra", "a": {"en": "Done! I've sent your request to Francesca. She'll confirm and send you a payment link shortly.", "es": "¡Hecho! He enviado tu solicitud a Francesca. Te la confirmará y te enviará un enlace de pago enseguida.", "fr": "C'est fait ! J'ai transmis votre demande à Francesca. Elle confirmera et vous enverra un lien de paiement.", "nl": "Gedaan! Ik heb je verzoek naar Francesca gestuurd. Ze bevestigt het en stuurt je zo een betaallink."}}, {"re": "wi-?fi|internet|password|contraseña|clave|mot de passe|wachtwoord", "a": {"en": "Wi-Fi: CaBambu, password: welcome2026. It's fibre and covers both floors.", "es": "Wi-Fi: CaBambu, contraseña: welcome2026. Es fibra y llega a las dos plantas.", "fr": "Wi-Fi : CaBambu, mot de passe : welcome2026. Fibre, sur les deux étages.", "nl": "Wifi: CaBambu, wachtwoord: welcome2026. Glasvezel, op beide verdiepingen."}}, {"re": "late|longer|check.?out|leave|last day|flight|salida|más tarde|vuelo|départ|plus tard|vol|vertrek|later|uitchecken|vlucht", "a": {"en": "Check-out is by 11:00. Late check-out until 14:00 is €30 if the next guests allow it. Shall I ask Francesca?", "es": "La salida es antes de las 11:00. Salida tardía hasta las 14:00 por 30 € si los siguientes huéspedes lo permiten. ¿Se lo pido a Francesca?", "fr": "Le départ est avant 11h00. Départ tardif jusqu'à 14h00 pour 30 € si les prochains hôtes le permettent. Je demande à Francesca ?", "nl": "Uitchecken vóór 11:00. Laat uitchecken tot 14:00 kost € 30 als de volgende gasten het toelaten. Zal ik het Francesca vragen?"}}, {"re": "early|arrive|check.?in|llegada|llegamos|temprano|arrivée|tôt|aankomst|vroeg|inchecken", "a": {"en": "Check-in is from 15:00 to 20:00. Arriving outside these hours? Tell me your time and I'll let Francesca know.", "es": "La entrada es de 15:00 a 20:00. ¿Llegas fuera de ese horario? Dime la hora y aviso a Francesca.", "fr": "L'arrivée se fait de 15h00 à 20h00. Vous arrivez en dehors de ces horaires ? Donnez-moi l'heure et je préviens Francesca.", "nl": "Inchecken van 15:00 tot 20:00. Kom je op een ander tijdstip? Geef je tijd door en ik laat het Francesca weten."}}, {"re": "park|aparcar|aparcamiento|coche|garer|voiture|parkeren|auto", "a": {"en": "You can park easily right in front of the apartment. From the street a private door leads straight to your terrace.", "es": "Se aparca fácilmente justo delante del apartamento. Desde la calle, una puerta privada da directamente a la terraza.", "fr": "Vous pouvez vous garer facilement juste devant l'appartement. Une porte privée donne directement de la rue sur la terrasse.", "nl": "Je kunt makkelijk vlak voor het appartement parkeren. Vanaf de straat leidt een eigen deur direct naar het terras."}}, {"re": "beach|playa|plage|strand|swim|bañ|nager|zwemm|pool|piscina|piscine|zwembad", "a": {"en": "Nearest is Montañar (pebbles), 400 m on foot. Sandy Arenal beach is 1 km at the end of the avenue, and La Grava by the port about 2.3 km. Take the Ca Bambú beach chairs and umbrella with you. There's also a big communal pool and a kids' pool in Vía Augusta.", "es": "La más cercana es Montañar (cantos rodados), a 400 m a pie. La playa del Arenal, de arena, está a 1 km al final de la avenida, y La Grava junto al puerto a unos 2,3 km. Llévate las tumbonas y la sombrilla de Ca Bambú. En Vía Augusta también hay una gran piscina comunitaria y otra infantil.", "fr": "La plus proche est Montañar (galets), à 400 m à pied. La plage de sable de l'Arenal est à 1 km au bout de l'avenue, et La Grava près du port à environ 2,3 km. Prenez les chaises longues et le parasol de Ca Bambú. Il y a aussi une grande piscine commune et une pataugeoire.", "nl": "Het dichtstbij is Montañar (kiezels), 400 m lopen. Het zandstrand Arenal ligt 1 km verderop aan het einde van de laan, La Grava bij de haven op ongeveer 2,3 km. Neem de strandstoelen en parasol van Ca Bambú mee. In Vía Augusta is ook een groot gemeenschappelijk zwembad en een kinderbad."}}, {"re": "supermar|shop|grocer|tienda|compra|mercadona|courses|magasin|winkel|boodschap|pharma|farmacia|apotheek", "a": {"en": "Mercadona is just 250 m away on foot. Supercor, Lidl and Aldi are a bit further, and there's a pharmacy within walking distance.", "es": "Mercadona está a solo 250 m a pie. Supercor, Lidl y Aldi un poco más lejos, y hay una farmacia a poca distancia.", "fr": "Mercadona est à seulement 250 m à pied. Supercor, Lidl et Aldi sont un peu plus loin, et il y a une pharmacie à proximité.", "nl": "Mercadona ligt op 250 m lopen. Supercor, Lidl en Aldi iets verder, en er is een apotheek op loopafstand."}}, {"re": "cot|crib|baby|high chair|cuna|trona|bebé|lit bébé|chaise haute|kinderbed|kinderstoel", "a": {"en": "Yes! Ca Bambú has a travel cot and a high chair. Tell me when you'd like them set up and I'll let Francesca know.", "es": "¡Sí! Ca Bambú tiene cuna de viaje y trona. Dime cuándo las quieres preparadas y aviso a Francesca.", "fr": "Oui ! Ca Bambú dispose d'un lit parapluie et d'une chaise haute. Dites-moi quand les préparer et je préviens Francesca.", "nl": "Ja! Ca Bambú heeft een reisbedje en een kinderstoel. Laat weten wanneer je ze klaar wilt hebben, dan geef ik het door aan Francesca."}}, {"re": "airport|aeropuerto|aéroport|luchthaven|vliegveld|alicante|valencia|transfer|taxi", "a": {"en": "Alicante airport is about 1 hour by car, Valencia about 1 hour 15. Francesca can arrange a private transfer for up to 5 people for €90 (example price). Shall I request it?", "es": "El aeropuerto de Alicante está a 1 hora en coche y el de Valencia a 1 h 15. Francesca puede organizar un traslado privado hasta 5 personas por 90 € (precio de ejemplo). ¿Lo solicito?", "fr": "L'aéroport d'Alicante est à environ 1 h en voiture, celui de Valence à 1 h 15. Francesca peut organiser un transfert privé jusqu'à 5 personnes pour 90 € (prix d'exemple). Je le demande ?", "nl": "Luchthaven Alicante ligt op ongeveer 1 uur rijden, Valencia op 1 uur 15. Francesca kan een privétransfer voor max. 5 personen regelen voor € 90 (voorbeeldprijs). Zal ik het aanvragen?"}}, {"re": "hot water|shower|air ?con|agua caliente|ducha|aire|eau chaude|douche|clim|warm water|douche|airco|doesn't work|broken|no funciona|ne marche|werkt niet|kapot", "kind": "handoff", "a": {"en": "Sorry about that! The hot-water heater is in the downstairs guest toilet, and every room has its own air-con remote. I've also let Francesca know so she can help right away.", "es": "¡Lo siento! El termo está en el aseo de la planta baja y cada habitación tiene su mando de aire acondicionado. También he avisado a Francesca para que te ayude enseguida.", "fr": "Désolé ! Le chauffe-eau se trouve dans les toilettes du rez-de-chaussée et chaque pièce a sa télécommande de clim. J'ai aussi prévenu Francesca pour qu'elle vous aide tout de suite.", "nl": "Vervelend! De boiler zit in het toilet beneden en elke kamer heeft een eigen airco-afstandsbediening. Ik heb Francesca ook ingelicht zodat ze meteen kan helpen."}}], "fallback": {"en": "Good question! I don't have that in my notes, so I've forwarded it to Francesca. She'll reply here shortly.", "es": "¡Buena pregunta! No lo tengo en mis notas, así que se lo he pasado a Francesca. Te responderá aquí en breve.", "fr": "Bonne question ! Je n'ai pas cette information, je l'ai transmise à Francesca. Elle vous répondra ici rapidement.", "nl": "Goede vraag! Dat staat niet in mijn notities, dus ik heb het doorgestuurd naar Francesca. Ze antwoordt hier zo."}};
+document.getElementById('wa').href='https://wa.me/420607525413?text='+encodeURIComponent(D.wa);
+document.getElementById('mail').href='mailto:lukydonner1132@gmail.com?subject='+encodeURIComponent(D.mailsub);
+const HINTS={
+ es:/\b(dónde|donde|qué|cómo|puedo|hay|por favor|gracias|tengo|vuelo|aparcar|necesito|hola|playa)\b|¿|ñ/i,
+ de:/\b(wo|ist|der|die|das|ich|wir|kann|bitte|danke|nicht|gibt|flug|parken|nächste|hallo|skipass)\b|ß|ä|ü/i,
+ fr:/\b(où|est|je|nous|peux|merci|pas|vol|garer|eau|chaude|bonjour|plage)\b|ç|è|ê|à/i,
+ pt:/\b(onde|eu|posso|obrigad[oa]|não|voo|estacionar|água|olá|praia)\b|ã|õ/i,
+ it:/\b(dove|è|posso|grazie|non|volo|parcheggio|acqua|calda|ciao|spiaggia)\b/i,
+ hr:/\b(gdje|kako|mogu|hvala|molim|parking|plaža|bok|ima li)\b|č|ć|đ|š|ž/i,
+ cs:/\b(kde|jak|můžu|prosím|děkuji|díky|nefunguje|parkovat|ahoj)\b|ř|ě|ů/i,
+ nl:/\b(waar|hoe|kan|ik|bedankt|alsjeblieft|parkeren|strand|hallo)\b/i
+};
+function detectLang(t){let best='en',bs=0;for(const [l,re] of Object.entries(HINTS)){if(!D.langs.includes(l))continue;const s=(t.match(new RegExp(re.source,'gi'))||[]).length;if(s>bs){best=l;bs=s}}return best}
+const TOPICS=D.topics.map(t=>({re:new RegExp(t.re,'i'),kind:t.kind,a:t.a}));
+function answer(q){const l=detectLang(q);for(const t of TOPICS){if(t.re.test(q))return{text:t.a[l]||t.a.en,kind:t.kind||'normal'}}return{text:D.fallback[l]||D.fallback.en,kind:'handoff'}}
+const log=document.getElementById('log');let busy=false;
+function add(text,who,kind){const d=document.createElement('div');d.className='g-msg '+who+(kind&&kind!=='normal'?' '+kind:'');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function ask(t){t=t.trim();if(!t||busy)return;add(t,'me');const p=add('…','bot');busy=true;document.getElementById('q').value='';const a=answer(t);setTimeout(()=>{p.textContent=a.text;if(a.kind!=='normal')p.classList.add(a.kind);busy=false;log.scrollTop=log.scrollHeight},700)}
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();ask(document.getElementById('q').value)});
+add(D.hello,'bot');
+D.chips.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>ask(c);document.getElementById('chips').appendChild(b)});
+D.extras.forEach(x=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span class="g-name"></span><span class="g-price"></span><span class="g-what"></span>';b.children[0].textContent=x.name;b.children[1].textContent=x.price||'';b.children[2].textContent=x.what;b.onclick=()=>{ask(x.ask);document.getElementById('chat').scrollIntoView({behavior:'smooth',block:'center'})};document.getElementById('extras').appendChild(b)});
+</script>
+</body>
+</html>
